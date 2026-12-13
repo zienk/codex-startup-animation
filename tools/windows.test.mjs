@@ -12,3 +12,13 @@ for(const ready of [true,false]) test('view readiness '+ready,async()=>{
   else await assert.rejects(result,/timeout/i);
   assert.equal(disposed,true);
 });
+test('retry transient startup errors and reject ambiguous windows', async()=>{
+  const {waitForWindow}=await import('../windows/view.mjs');
+  const attempts=[new Error('Starting'),[1,2],[3]];
+  const result=await waitForWindow(async()=>{
+    const value=attempts.shift();
+    if(value instanceof Error) throw value;
+    return value;
+  },3,0);
+  assert.equal(result,3);
+});

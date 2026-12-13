@@ -16,3 +16,16 @@ export async function startWindowsView(host, attempts=100) {
     throw error;
   }
 }
+
+export async function waitForWindow(readPages, attempts=60, interval=200) {
+  for (let n=0; n<attempts; n++) {
+    try {
+      const pages=await readPages();
+      if (pages.length===1) return pages[0];
+    } catch {
+      // The listener can open before the first window exists.
+    }
+    await delay(interval);
+  }
+  throw Error('No unique Codex window');
+}

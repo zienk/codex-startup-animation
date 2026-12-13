@@ -1,3 +1,22 @@
+## Windows • phiên bản thử nghiệm
+
+Nhánh này bổ sung trình mở **Codex Embedded** cho gói Microsoft Store OpenAI.Codex trên Windows x64. Phần hướng dẫn tiếng Trung bên dưới mô tả phiên bản macOS gốc.
+
+**Tình trạng kiểm thử** — Đã xác nhận nhận diện gói 26.1209.5187.0, Node đi kèm, cài lại, gỡ cài đặt và xử lý khi ứng dụng đang chạy. Trang mô phỏng đã chạy hết hoạt ảnh, giữ hình nền, mở cài đặt, trả lại tiêu điểm và khôi phục giao diện. Chưa xác nhận hiển thị trong cửa sổ thật khi mở mới. Bản cập nhật có thể thay đổi tên ứng dụng, giao diện hoặc khả năng hỗ trợ kết nối.
+
+**Lưu ý trước khi dùng** — Khi mở mới, trình chạy yêu cầu Codex mở cổng gỡ lỗi ngẫu nhiên trên 127.0.0.1 như bản gốc. Phần mềm khác trên cùng máy có thể điều khiển phiên qua cổng này. Chỉ dùng trên máy tin cậy. Cổng có thể tồn tại ngay cả khi hoạt ảnh thất bại hoặc đã khôi phục giao diện. Thoát hẳn rồi mở bằng biểu tượng chính thức để tắt. Không chạy với quyền quản trị.
+
+1. Từ thư mục gốc của nhánh windows-native, chạy `powershell -NoProfile -File .\windows\Install.ps1` trong PowerShell. Cần .NET Framework 4.x, Windows PowerShell 5.1 và quyền chạy tập lệnh cục bộ.
+2. Lưu công việc và thoát hẳn Codex, kể cả biểu tượng ở khay hệ thống. Nếu ứng dụng đang chạy, lối tắt chỉ kích hoạt cửa sổ hiện tại.
+3. Nhấp đúp **Codex Embedded** trên Desktop. Hoạt ảnh dự kiến chạy 12 giây trong cửa sổ chính. Nhấn **Esc** để bỏ qua. Dùng **Ctrl+Alt+B** để chỉnh ảnh, chữ, độ trong suốt hoặc khôi phục giao diện. Bảng cài đặt dùng tiếng Trung của dự án gốc.
+4. Để gỡ, chạy `powershell -NoProfile -File .\windows\Uninstall.ps1` từ repo. Ảnh và thiết lập do ứng dụng lưu vẫn được giữ. Trình cài không sửa gói chính thức.
+
+### Development checks
+
+Run `node --test tools/*.test.mjs` and run `windows/Host.Tests.ps1` and `windows/Install.Tests.ps1` using Windows PowerShell. For the optional fixture, install playwright-core locally and run `node tools/extension-preview.mjs` followed by `node tools/windows-preview.mjs` with Edge installed. The fixture does not establish compatibility with the desktop app.
+
+---
+
 # Codex Startup Animation
 
 给 macOS 上的 Codex 加上一段可自定义的启动动画，以及动画结束后的静态透明背景。
